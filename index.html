@@ -672,7 +672,7 @@
 
     <p>Busco rol como científico de datos junior en Latinoamérica, en remoto, dentro de audio tech, gaming o music streaming. Son los tres sectores donde mi perfil es asimétrico y no compito de tú a tú con el analista promedio del mercado.</p>
 
-    <p>Mi ventaja es que <b>construyo</b>, no solo analizo. Los tres proyectos de esta página son la evidencia: un dashboard con datos reales ya desplegado, y dos juegos completos en Python con suites de pruebas y versiones descargables. Todos se pueden abrir y comprobar.</p>
+    <p>Mi ventaja es que <b>construyo</b>, no solo analizo. Los tres proyectos de esta página son la evidencia: un dashboard con datos reales ya desplegado, un modelo de machine learning medido contra su línea base en datos que nunca vio, y un juego completo en Python con suite de pruebas y versión descargable. Todos se pueden abrir y comprobar.</p>
 
     <div class="rol-chips">
       <span class="tag">Rol que busco: Científico de datos</span>
@@ -818,26 +818,26 @@
 
   <!-- BLOQUE 4 -->
   <section id="proyecto-3">
-    <p class="bloque-label">Bloque 4 de 5 &middot; Proyecto 3 &middot; Juego</p>
-    <h2>Stellar-Horizon</h2>
-    <p class="meta">Shooter horizontal de pixel art de 16 bits &middot; v1.7.2 &middot; 109 commits &middot; 514 pruebas en verde</p>
+    <p class="bloque-label">Bloque 4 de 5 &middot; Proyecto 3 &middot; Datos</p>
+    <h2>Precios inmobiliarios: medir un modelo en vez de suponerlo</h2>
+    <p class="meta">Clasificación de 6.495 apartamentos &middot; árbol de decisión &middot; 13 características &middot; todas las cifras medidas por un gate</p>
 
     <div class="qa">
       <div class="qa-card">
         <h4>Objetivo</h4>
-        <p>Construir un segundo juego con arquitectura propia, sin arrastrar las decisiones del primero. Esta vez me concentré muchísimo más en que se viera animado, y en que al menos cada cosa tuviera animación o movimiento (de así fueran 2 frames).</p>
+        <p>Clasificar un apartamento en «precio alto» o «precio bajo» (el corte es la mediana: 113.000) y decir con honestidad <b>qué tan bien funciona el modelo</b>, no solo qué bien se ve en los datos con los que entrené.</p>
       </div>
       <div class="qa-card">
         <h4>El problema</h4>
-        <p>Void-Hunter ya tenía su arquitectura y su estilo. La pregunta era si podía hacer un juego horizontal, con un jefe final el cual tuviera nuevas mecánicas. Quería seguir desarrollando música, pero sin que se pareciera a Void-Hunter.</p>
+        <p>El modelo da 0.9998 en entrenamiento y 0.5756 en los 648 apartamentos que nunca vio. Con una línea base de 0.5062 (adivinar siempre «precio bajo»), el modelo real solo le gana por 7 puntos: memoriza mucho más de lo que aprende. Esa brecha de 0.4242 no es un detalle, es el diagnóstico.</p>
       </div>
       <div class="qa-card">
         <h4>Qué hice</h4>
-        <p>Desarrollé Stellar-Horizon, un shooter horizontal de pixel art de 16 bits: resolución interna de 480×270 escalada 4 veces a 1920×1080, un acto con 6 oleadas y un jefe final con máquina de estados de 5 acciones, anillos de mejora al estilo Star Fox 64 y banda sonora MIDI. Lo construí sobre un motor propio, con su sistema de colisiones, sus sprites y su suite de pruebas.</p>
+        <p>Construí un dataset sintético canónico con semilla fija para poder reproducir cada cifra, y un <b>gate</b> que ejecuta el código de las 8 lecciones técnicas que redacté sobre el tema y compara la salida real con la declarada: 24 bloques ejecutados, 0 fallidos, 0 cifras obsoletas. Después barrí la profundidad del árbol de 1 a 10 con todo lo demás fijo, y medí exactitud, precisión, recall y matriz de confusión en los dos conjuntos. Analicé también el modelo sobre el archivo real de la plataforma, donde el número es peor (0.5756) y el diagnóstico señala otra cosa: la señal del objetivo explica poco en los datos reales.</p>
       </div>
       <div class="qa-card">
         <h4>Resultado y aprendizaje</h4>
-        <p>La versión publicada es la v1.7.2, con 109 commits, 514 pruebas automáticas en verde y el ejecutable de Windows en la release. El aprendizaje: decidir la resolución interna (480×270) y escalar en el render fue lo que hizo posible sostener 120 FPS en equipos modestos. La resolución es una decisión de arquitectura, no un ajuste gráfico.</p>
+        <p>El barrido muestra el <b>sobreajuste medido</b>: la exactitud de entrenamiento sube siempre (0.9209 &rarr; 1.0000) y la de prueba sube y baja (0.9336 &rarr; 0.9429 en la profundidad 3 &rarr; 0.8997 en la 9), con la brecha cruzando cero entre la 4 y la 5. El árbol podado de 3 nodos generaliza mejor que el de 815. El aprendizaje más útil: el 1.0000 de entrenamiento no es un logro, es una alarma. Un modelo se juzga contra la línea base y contra datos que no vio, y el número hay que poder defenderlo. Y para elegir la profundidad <b>no miré la prueba</b>: usé validación cruzada de 5 pliegues sobre el entrenamiento, que da la profundidad 4 y un 0.9321 en la prueba. El 0.9429 que sale eligiendo con el mismo conjunto que después mides queda optimista: es el conjunto pagando dos veces.</p>
       </div>
     </div>
 
@@ -845,10 +845,11 @@
       <h4>Tecnologías utilizadas</h4>
       <div class="rol-chips sin-margen" >
         <span class="tag">Python</span>
-        <span class="tag">pygame</span>
-        <span class="tag">pytest</span>
-        <span class="tag">PyInstaller</span>
-        <span class="tag alt">MIDI</span>
+        <span class="tag">pandas</span>
+        <span class="tag">scikit-learn</span>
+        <span class="tag">joblib</span>
+        <span class="tag">matplotlib</span>
+        <span class="tag">uv</span>
       </div>
     </div>
 
@@ -857,22 +858,37 @@
 
       <div class="evidencia">
         <span class="marca">1</span>
-        <p>Imagen de la escenografía y los diseños dentro del juego.</p>
+        <p>La curva de la profundidad, generada con el dataset del proyecto y la semilla fija: el entrenamiento (rojo) sube siempre y la prueba (verde) sube y baja. La línea base está debajo de todo. Ahí está el sobreajuste, no en una opinión.</p>
       </div>
 
-      <figure  class="figura figura-fina">
-        <img class="captura-juego" src="https://raw.githubusercontent.com/lerius700-cmyk/Stellar-Horizon/main/sprite_tests/capture_boss.png" width="480" height="270" alt="Captura de Stellar-Horizon: el jugador enfrentándose al jefe, con enemigos y HUD." loading="lazy">
-        <figcaption class="pie-captura">Stellar-Horizon &middot; 480&times;270 internos, escalados 4&times; a 1920&times;1080.</figcaption>
+      <figure  class="figura">
+        <img class="captura" src="ml-curva-profundidad.png" width="1440" height="815" alt="Curva de exactitud al variar la profundidad máxima del árbol, con la zona de sobreajuste marcada y la profundidad 4 rodeada, que es la elegida por validación cruzada." loading="lazy">
+        <figcaption class="pie-captura">La profundidad única variable &middot; 10 modelos &middot; la brecha cruza cero entre la profundidad 4 y la 5 &middot; en círculo, la 4 (elegida por validación cruzada) y la 3 (el 0.9429 que sale si miras la prueba)</figcaption>
       </figure>
 
       <div class="evidencia">
         <span class="marca">2</span>
-        <p><a href="https://github.com/lerius700-cmyk/Stellar-Horizon" target="_blank" rel="noopener noreferrer">Repositorio</a>: el motor, los sprites, la banda sonora y las pruebas.</p>
+        <p>El árbol podado por complejidad: <b>3 nodos</b> y 0.9336 en el conjunto de prueba, un pelo por encima del modelo que reporto. No es el número que reporto: el que reporto sale del modelo elegido por validación cruzada (0.9321), que es el único cuyo procedimiento no ve la prueba. El mismo corte del que sale el árbol sin límites (815 nodos) saca 0.8920: memoriza más, generaliza menos.</p>
       </div>
+
+      <figure  class="figura">
+        <img class="captura" src="ml-arbol-podado.png" width="1304" height="835" alt="Árbol de decisión podado, con una sola condición: total_area menor o igual a 134.35." loading="lazy">
+        <figcaption class="pie-captura">Árbol podado &middot; 3 nodos &middot; una sola pregunta: ¿el área total supera los 134?</figcaption>
+      </figure>
 
       <div class="evidencia">
         <span class="marca">3</span>
-        <p><a href="https://github.com/lerius700-cmyk/Stellar-Horizon/releases/tag/v1.7.2" target="_blank" rel="noopener noreferrer">Release v1.7.2</a>: el ejecutable de Windows para descargar y jugar, y el detalle de las 514 pruebas en verde.</p>
+        <p>La matriz de confusión <b>del modelo que reporto</b> (profundidad 4): dónde se van sus 44 errores de 648. 24 falsos positivos (dijo caro y no era) y 20 falsos negativos (era caro y dijo barato). Mirarlos por separado es lo que me permitió elegir la métrica correcta según lo que cueste cada error. El modelo sin límites, el que memoriza, se equivocaba 70 veces: 42 falsos positivos y 28 falsos negativos.</p>
+      </div>
+
+      <figure  class="figura">
+        <img class="captura" src="ml-matriz-confusion.png" width="1306" height="823" alt="Matriz de confusión de 2 por 2 con los conteos: 304 aciertos en la clase barata, 300 en la cara, 24 falsos positivos y 20 falsos negativos." loading="lazy">
+        <figcaption class="pie-captura">El modelo que reporto, profundidad 4 elegida por validación cruzada &middot; 44 errores de 648 &middot; exactitud 0.9321 &middot; línea base 0.5062</figcaption>
+      </figure>
+
+      <div class="evidencia">
+        <span class="marca">4</span>
+        <p>Las tres figuras y todos los números salen del <b>gate</b> del proyecto: un script que ejecuta el código de las lecciones contra el dataset con semilla fija y falla si la salida real no es la que la lección afirma. 24 bloques, 0 fallidos. El código (las 8 lecciones, el generador del dataset, el gate y el script que produce el número final) vive en mi repositorio de trabajo.</p>
       </div>
     </div>
   </section>
